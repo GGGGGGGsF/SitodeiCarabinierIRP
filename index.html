@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arma dei Carabinieri IRP | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #1e3a8a;
+            --accent: #b22222;
+            --dark: #0f172a;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.75), rgba(15, 23, 42, 0.85)), url('hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #b22222;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .ticket {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="stemma.png" alt="Stemma Carabinieri" class="h-16 w-auto drop-shadow-md">
+                <div>
+                    <h1 class="title-font text-3xl font-bold tracking-tight text-slate-900">ARMA DEI CARABINIERI</h1>
+                    <p class="text-sm text-slate-500 -mt-1">Italian Roleplay</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-slate-700 hover:text-slate-900">HOME</a>
+                <a href="bando.html" class="nav-link text-slate-700 hover:text-slate-900">BANDO</a>
+                <a href="materiale.html" class="nav-link text-slate-700 hover:text-slate-900">MATERIALE</a>
+                <a href="richieste.html" class="nav-link text-slate-700 hover:text-slate-900">RICHIESTE</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-100 text-emerald-700 text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                    ATTIVO
+                </div>
+                <img src="irp.png" alt="IRP" class="h-10 w-auto">
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero h-screen flex items-center relative">
+        <div class="max-w-5xl mx-auto px-6 text-center text-white z-10">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl mb-8 border border-white/20">
+                <i class="fas fa-shield-alt"></i>
+                <span class="uppercase tracking-widest text-sm font-medium">Forza di Polizia Militare</span>
+            </div>
+            
+            <h2 class="title-font text-6xl md:text-7xl font-bold leading-none mb-6 tracking-tighter">
+                BENVENUTI NELL'ARMA<br>DEI CARABINIERI IRP
+            </h2>
+            
+            <p class="max-w-lg mx-auto text-lg mb-10 text-white/90">
+                Tutela dell'ordine e della sicurezza pubblica di Italian Roleplay
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <!-- Bottone Prenota Bando unico modificato -->
+                <a href="bando.html" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-slate-900 hover:bg-slate-100 px-8 py-4 rounded-2xl font-semibold text-lg transition-all active:scale-95 shadow-lg">
+                    <i class="fas fa-file-alt"></i>
+                    PRENOTA BANDO
+                </a>
+                <!-- Bottone Discord -->
+                <a href="https://discord.gg/yNUrazRfk" target="_blank"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#5865F2] hover:bg-[#454FBF] text-white px-8 py-4 rounded-2xl font-semibold text-lg transition-all active:scale-95 shadow-lg">
+                    <i class="fab fa-discord text-xl"></i>
+                    ENTRA SU DISCORD
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-white/70 text-sm">
+            <div class="animate-bounce">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-3xl p-10 card-hover border border-slate-100">
+                <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mb-8">
+                    <i class="fas fa-gavel text-3xl"></i>
+                </div>
+                <h3 class="text-3xl font-semibold mb-4 title-font">Cos'è l'Arma</h3>
+                <p class="text-lg leading-relaxed text-slate-600">
+                    L’Arma dei Carabinieri è la gendarmeria nazionale italiana, fondata il 13 luglio 1814, con circa 110.000 membri e funzioni sia militari sia di polizia, dipendente dal Ministero della Difesa e funzionalmente dal Ministero dell’Interno.
+                </p>
+                <div class="mt-8 pt-8 border-t flex items-center gap-4 text-sm text-slate-500">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-users"></i>
+                        <span>Arma dei Carabinieri</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Italian Roleplay</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-3xl p-10 card-hover border border-slate-100">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-8">
+                    <i class="fas fa-users text-3xl"></i>
+                </div>
+                <h3 class="text-3xl font-semibold mb-4 title-font">Chi Siamo</h3>
+                <p class="text-lg leading-relaxed text-slate-600">
+                    Noi siamo una fazione di Italian Roleplay, Cerchiamo il realismo e il meglio, Se pensi di potercela fare compila la richiesta per il bando orale e vieni a vivere un esperienza indimenticabile!
+                </p>
+                <a href="#" class="mt-8 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium group">
+                    Scopri di più 
+                    <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-white p-8 rounded-3xl text-center">
+                <div class="text-5xl font-bold text-red-600 mb-2">80+</div>
+                <div class="uppercase text-xs tracking-widest text-slate-500">Membri Attivi</div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl text-center">
+                <div class="text-5xl font-bold text-red-600 mb-2">Quasi 24/7</div>
+                <div class="uppercase text-xs tracking-widest text-slate-500">Presenza Server</div>
+            </div>
+            <div class="bg-white p-8 rounded-3xl text-center">
+                <div class="text-5xl font-bold text-red-600 mb-2">4</div>
+                <div class="uppercase text-xs tracking-widest text-slate-500">Reparti</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VALUES -->
+    <section class="bg-slate-900 py-20 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-4 py-2 bg-white/10 text-white/80 text-xs tracking-widest rounded-full">I NOSTRI VALORI</span>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mb-6">
+                        <i class="fas fa-balance-scale text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Giustizia</h4>
+                    <p class="text-slate-400">Agiamo con imparzialità e rispetto della legge.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mb-6">
+                        <i class="fas fa-handshake text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Onore</h4>
+                    <p class="text-slate-400">Fedeltà ai principi e ai compagni d'arma.</p>
+                </div>
+                <div class="text-center">
+                    <div class="mx-auto w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-halved text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3">Sicurezza</h4>
+                    <p class="text-slate-400">Proteggiamo la comunità del server.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE DISCORD (SOPRA AL FOOTER) -->
+    <section class="bg-slate-100 py-12 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="title-font text-2xl font-bold mb-3 text-slate-900">Entra nella nostra Community</h3>
+            <p class="text-slate-600 mb-6 text-sm">Rimani aggiornato sui bandi, le comunicazioni ufficiali e coordinati con i tuoi compagni di reparto.</p>
+            <a href="https://discord.gg/yNUrazRfk" target="_blank" 
+               class="inline-flex items-center justify-center gap-3 bg-[#5865F2] hover:bg-[#454FBF] text-white px-8 py-3.5 rounded-xl font-semibold transition-all shadow-md active:scale-95">
+                <i class="fab fa-discord text-xl"></i>
+                UNISCITI AL SERVER DISCORD
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t">
+        <div class="max-w-7xl mx-auto px-6 py-16 text-center">
+            <p class="text-slate-500 text-sm">
+                Progetto a scopo videoludico per Italian Roleplay. 
+                <span class="block mt-2">Non affiliato all'Arma dei Carabinieri reale.</span>
+            </p>
+            <div class="flex justify-center gap-6 mt-8 text-slate-400">
+                <a href="https://discord.gg/yNUrazRfk" target="_blank" class="hover:text-[#5865F2] transition-colors"><i class="fab fa-discord text-2xl"></i></a>
+                <a href="#" class="hover:text-slate-600"><i class="fas fa-globe text-2xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        console.log("%cArma dei Carabinieri IRP - Sito migliorato", "color: #b22222; font-size: 13px; font-weight: bold");
+    </script>
+</body>
+</html>

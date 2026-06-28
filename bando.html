@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arma dei Carabinieri | Portale Selezione</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0B192C;
+        }
+
+        /* Scrollbar minimale */
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #1E3E62; border-radius: 2px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #000000; }
+
+        /* Stato disabilitato degli slot orari */
+        .time-slot-btn:disabled { 
+            background-color: #1E293B !important; 
+            color: #475569 !important; 
+            border-color: #334155 !important;
+            cursor: not-allowed; 
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col antialiased">
+
+    <!-- BARRA ISTITUZIONALE SUPERIORE -->
+    <div class="w-full bg-[#000000] border-b border-[#1E3E62] text-[10px] tracking-widest font-semibold px-6 py-2 text-slate-400 flex justify-between items-center">
+        <span>REPUBBLICA ITALIANA</span>
+        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> RETE TELEMATICA MINISTERIALE</span>
+    </div>
+
+    <!-- HEADER PRINCIPALE -->
+    <header class="bg-[#0B192C]/80 backdrop-blur-md border-b border-[#1E3E62] sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="stemma.png" alt="Stemma" class="h-12 w-auto filter brightness-95">
+                <div class="h-8 w-[1px] bg-[#1E3E62]"></div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-wider text-white uppercase">Arma dei Carabinieri</h1>
+                    <p class="text-[11px] text-slate-400 tracking-tight">Centro Nazionale di Selezione e Reclutamento</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wider">
+                <a href="index.html" class="text-slate-400 hover:text-white transition-colors">HOME</a>
+                <a href="bando.html" class="text-white font-semibold border-b border-[#B22222] pb-1">BANDO</a>
+                <a href="materiale.html" class="text-slate-400 hover:text-white transition-colors">MATERIALE</a>
+                <a href="richieste.html" class="text-slate-400 hover:text-white transition-colors">RICHIESTE</a>
+            </nav>
+
+            <img src="irp.png" alt="Logo" class="h-8 w-auto opacity-80">
+        </div>
+    </header>
+
+    <!-- INTRO SEZIONE -->
+    <section class="max-w-6xl mx-auto w-full px-6 pt-10 pb-4">
+        <div class="border-l-2 border-[#B22222] pl-4">
+            <span class="text-xs font-bold tracking-widest text-[#B22222] uppercase">Prenotazione Sessione Esami</span>
+            <h2 class="text-2xl font-semibold text-white tracking-tight mt-1">Concorso Pubblico Allievi Carabinieri</h2>
+        </div>
+    </section>
+
+    <!-- AREA DI LAVORO PRINCIPALE -->
+    <main class="max-w-6xl mx-auto px-6 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- MODULO DATI CANDIDATO -->
+        <div class="bg-[#15253A] rounded-xl p-6 border border-[#1E3E62] h-fit lg:col-span-1 shadow-xl">
+            <h3 class="text-sm font-bold tracking-wider text-white uppercase mb-4 flex items-center gap-2">
+                <i class="fas fa-id-card text-[#B22222]"></i> Profilo Candidato
+            </h3>
+
+            <form id="bandoForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Nome e Cognome</label>
+                    <input type="text" id="fullName" required placeholder="Es. Mario Rossi" class="w-full px-3 py-2 bg-[#0B192C] border border-[#1E3E62] rounded-lg focus:outline-none focus:border-[#B22222] text-sm text-white transition-colors placeholder-slate-600">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Identificativo Discord</label>
+                    <input type="text" id="discordUser" required placeholder="Es. mario_rossi" class="w-full px-3 py-2 bg-[#0B192C] border border-[#1E3E62] rounded-lg focus:outline-none focus:border-[#B22222] text-sm text-white transition-colors placeholder-slate-600">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Data Scelta</label>
+                        <input type="date" id="appointmentDate" required readonly class="w-full px-3 py-2 bg-[#0B192C]/50 border border-[#1E3E62]/60 rounded-lg text-sm text-slate-500 cursor-not-allowed font-medium outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider mb-1.5">Orario Assegnato</label>
+                        <input type="time" id="appointmentTime" required readonly class="w-full px-3 py-2 bg-[#0B192C]/50 border border-[#1E3E62]/60 rounded-lg text-sm text-slate-500 cursor-not-allowed font-medium outline-none">
+                    </div>
+                </div>
+
+                <div id="successMessage" class="hidden bg-emerald-950/80 border border-emerald-500/30 rounded-lg p-3 text-xs text-emerald-400 flex items-center gap-2">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Istanza trasmessa ed archiviata nel sistema telematico.</span>
+                </div>
+
+                <button type="submit" class="w-full bg-[#B22222] hover:bg-[#901A1A] text-white font-semibold py-2.5 rounded-lg text-xs tracking-wider uppercase transition-colors shadow-lg active:translate-y-[1px] mt-2">
+                    Invia Istanza di Convocazione
+                </button>
+            </form>
+        </div>
+
+        <!-- TABELLONE CALENDARIO LIVE -->
+        <div class="bg-[#15253A] rounded-xl p-6 border border-[#1E3E62] lg:col-span-2 shadow-xl flex flex-col">
+            <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1E3E62] pb-3">
+                <h3 class="text-sm font-bold tracking-wider text-white uppercase flex items-center gap-2">
+                    <i class="fas fa-clock text-[#B22222]"></i> Cronoprogramma Disponibilità
+                </h3>
+                <span class="text-[10px] text-slate-400 font-mono">Aggiornamento Real-time attivo</span>
+            </div>
+            
+            <div id="scheduleContainer" class="space-y-5 max-h-[460px] overflow-y-auto pr-2 custom-scroll">
+                <p class="text-xs text-slate-500 flex items-center gap-2 py-4"><i class="fas fa-circle-notch fa-spin text-[#B22222]"></i> Interrogazione server centrale in corso...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER LINK DISCORD -->
+    <div class="w-full bg-[#07111C] border-t border-[#1E3E62] py-4 px-6 text-center mt-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+        <span>Struttura Amministrativa ad uso Gestionale Interno.</span>
+        <a href="https://discord.gg/yNUrazRfk" target="_blank" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors font-medium">
+            <i class="fab fa-discord text-sm text-[#5865F2]"></i> Canale Operativo di Comunicazione
+        </a>
+    </div>
+
+    <script>
+        // === CONFIGURAZIONE DATABASE CENTRALE ===
+        const SUPABASE_URL = "https://rrvqucvhttfmtemxthmc.supabase.co";
+        const SUPABASE_KEY = "INCOLLA_QUI_LA_TUA_CHIAVE_ANON_PUBLIC_FUNZIONANTE";
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const defaultHours = [
+            "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45",
+            "11:00", "11:15", "11:30", "11:45", "14:00", "14:15", "14:30", "14:45",
+            "15:00", "15:15", "15:30", "15:45", "16:00", "16:15", "16:30", "16:45",
+            "17:00", "17:15", "17:30", "17:45", "18:00", "18:15", "18:30", "18:45",
+            "19:00", "19:15", "19:30", "19:45", "21:00", "21:15", "21:30", "21:45"
+        ];
+
+        function getMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        async function generateSchedule() {
+            const container = document.getElementById('scheduleContainer');
+            let { data: dbRequests, error } = await _supabase.from('richieste').select('*');
+            
+            if (error) { 
+                container.innerHTML = '<p class="text-xs text-red-400 font-medium py-2"><i class="fas fa-exclamation-triangle mr-1"></i> Errore di connessione alle API ministeriali. Verificare credenziali di rete.</p>'; 
+                return; 
+            }
+
+            container.innerHTML = '';
+            const today = new Date();
+
+            for (let i = 0; i < 7; i++) {
+                const currentTarget = new Date(today);
+                currentTarget.setDate(today.getDate() + i);
+
+                const yyyy = currentTarget.getFullYear();
+                const mm = String(currentTarget.getMonth() + 1).padStart(2, '0');
+                const dd = String(currentTarget.getDate()).padStart(2, '0');
+                const dateString = `${yyyy}-${mm}-${dd}`;
+
+                const dayBlock = document.createElement('div');
+                dayBlock.className = "border-b border-[#1E3E62]/40 pb-4 last:border-0";
+                dayBlock.innerHTML = `
+                    <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2.5 flex items-center gap-1.5"><i class="fas fa-calendar-alt text-[#B22222]"></i> ${currentTarget.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'short'})}</h4>
+                    <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5" id="slots-${dateString}"></div>
+                `;
+                container.appendChild(dayBlock);
+
+                const slotsContainer = document.getElementById(`slots-${dateString}`);
+
+                defaultHours.forEach(time => {
+                    const btn = document.createElement('button');
+                    btn.type = "button";
+                    btn.className = "time-slot-btn text-[11px] font-mono py-1.5 border border-[#1E3E62] rounded bg-[#0B192C] text-slate-300 hover:bg-[#1E3E62] hover:text-white transition-colors text-center";
+                    btn.innerText = time;
+
+                    const checkMins = getMinutes(time);
+                    const isBlocked = dbRequests.some(req => {
+                        if (req.date !== dateString) return false;
+                        const reqMins = getMinutes(req.time);
+                        return (checkMins >= reqMins - 14 && checkMins <= reqMins + 15);
+                    });
+
+                    if (isBlocked) {
+                        btn.disabled = true;
+                    } else {
+                        btn.onclick = () => selectSlot(dateString, time, btn);
+                    }
+                    slotsContainer.appendChild(btn);
+                });
+            }
+        }
+
+        let selectedBtn = null;
+        function selectSlot(date, time, btn) {
+            if (selectedBtn) {
+                selectedBtn.classList.remove('bg-[#B22222]', 'text-white', 'border-[#B22222]');
+                selectedBtn.classList.add('bg-[#0B192C]', 'text-slate-300', 'border-[#1E3E62]');
+            }
+            btn.classList.remove('bg-[#0B192C]', 'text-slate-300', 'border-[#1E3E62]');
+            btn.classList.add('bg-[#B22222]', 'text-white', 'border-[#B22222]');
+            selectedBtn = btn;
+
+            document.getElementById('appointmentDate').value = date;
+            document.getElementById('appointmentTime').value = time;
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const discord = document.getElementById('discordUser').value.trim();
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+
+            if (!date || !time) {
+                alert("Selezionare una fascia oraria valida prima dell'invio.");
+                return;
+            }
+
+            const { error } = await _supabase.from('richieste').insert([{ name, discord, date, time, claimed: false }]);
+            if (error) { alert("Impossibile allocare la risorsa nel database."); return; }
+
+            document.getElementById('successMessage').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('bandoForm').reset();
+                document.getElementById('successMessage').classList.add('hidden');
+                selectedBtn = null;
+                generateSchedule();
+            }, 1200);
+        }
+
+        window.onload = generateSchedule;
+    </script>
+</body>
+</html>
